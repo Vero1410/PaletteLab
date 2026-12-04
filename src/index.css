@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  --color-deep-navy: #081F2C;
+  --color-ocean-blue: #115269;
+  --color-teal: #2A8796;
+  --color-neon-orange: #F77127;
+  --color-warm-cream: #F8F0DB;
+
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #081F2C;
+    color: #F8F0DB;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -22px, 0) scale(1.04);
+  }
+}
+
+@keyframes floatReverse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-20px, 16px, 0) scale(1.05);
+  }
+}
+
+.ambient-orb-slow {
+  animation: floatSlow 18s ease-in-out infinite;
+}
+
+.ambient-orb-reverse {
+  animation: floatReverse 22s ease-in-out infinite;
+}
+
+.glass-card-surface {
+  background: linear-gradient(
+    155deg,
+    rgba(17, 82, 105, 0.28) 0%,
+    rgba(8, 31, 44, 0.72) 55%,
+    rgba(8, 31, 44, 0.88) 100%
+  );
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+
+.glass-panel-surface {
+  background: linear-gradient(
+    135deg,
+    rgba(17, 82, 105, 0.26) 0%,
+    rgba(8, 31, 44, 0.78) 100%
+  );
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
